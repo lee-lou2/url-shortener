@@ -4,7 +4,7 @@
 //! `create_or_find` runs `SELECT` before `INSERT ... ON CONFLICT DO NOTHING` so
 //! duplicate submissions burn zero `urls_id_seq` values while staying race-safe.
 
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
 use sha2::{Digest, Sha256};
 use sqlx::{FromRow, PgPool};
 use url::Url;
@@ -15,7 +15,7 @@ use crate::{
     webhook,
 };
 
-#[derive(Clone, Default, Deserialize, Serialize, FromRow)]
+#[derive(Clone, Default, Deserialize, FromRow)]
 #[serde(default, rename_all = "camelCase")]
 pub struct LinkFields {
     pub default_fallback_url: Option<String>,
@@ -146,11 +146,10 @@ fn normalize_text(value: Option<&str>, max: usize, name: &str) -> AppResult<Opti
         .transpose()
 }
 
-#[derive(Deserialize, Serialize, FromRow)]
+#[derive(FromRow)]
 pub(crate) struct LinkRecord {
     pub id: i64,
     pub random_key: String,
-    #[serde(flatten)]
     #[sqlx(flatten)]
     pub fields: LinkFields,
 }

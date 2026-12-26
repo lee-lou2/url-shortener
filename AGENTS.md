@@ -3,7 +3,7 @@
 Single source of truth for AI coding agents and human contributors (`CLAUDE.md` only imports this file).
 Rule: never restate what code, `.env.example`, or `migrations/` already say — link to them.
 
-**What:** Stateless Rust (Axum 0.8 + PostgreSQL + in-process `moka` TinyLFU cache) public URL shortener, live at `https://u.lou2.kr` behind a Cloudflare Tunnel (`http://url-shortener:3000`, 1 CPU / 512 MB). Production rows and issued short keys are live; invariants below are non-negotiable.
+**What:** Stateless Rust (Axum 0.8 + PostgreSQL + in-process `moka` TinyLFU cache) public URL shortener, live at `https://u.lou2.kr` behind a Cloudflare Tunnel (containerized via `Dockerfile`; `deploy.sh` is a standalone Docker example kept for single-host fallback and migration runs). Production rows and issued short keys are live; invariants below are non-negotiable.
 
 ## Architecture
 11 flat `src/` files, zero subdirectories, zero mutable global statics (all state lives in `AppState`; only `#[global_allocator]` mimalloc in `main.rs`).
