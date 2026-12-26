@@ -97,7 +97,7 @@ cargo run                 # applies migrations, then http://localhost:3000
 ```
 
 Checks: `cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked` (integration tests use the compose PostgreSQL service).
-Production runs behind a Cloudflare Tunnel (`Dockerfile`, `deploy.sh`) with `RUST_ENV=production`.
+For production, run the `Dockerfile` image with `RUST_ENV=production` behind a reverse proxy or Cloudflare Tunnel; `deploy.sh` provides a standalone Docker deployment example.
 
 ## Configuration
 

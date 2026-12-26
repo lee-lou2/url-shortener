@@ -97,7 +97,7 @@ cargo run                 # 마이그레이션 자동 적용 후 http://localhos
 ```
 
 검사: `cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked` (통합 테스트는 compose PostgreSQL을 사용합니다).
-운영은 Cloudflare Tunnel 뒤 컨테이너(`Dockerfile`, `deploy.sh`)로 `RUST_ENV=production`에서 실행합니다.
+운영 배포는 `Dockerfile` 이미지를 `RUST_ENV=production`으로 실행하며(예: 리버스 프록시나 Cloudflare Tunnel 뒤 컨테이너), `deploy.sh`는 단일 호스트 Docker 배포 예시입니다.
 
 ## 환경 변수
 

@@ -19,7 +19,6 @@ pub struct ConfigError(&'static str);
 /// Runtime configuration parsed once from environment variables at boot.
 pub struct Config {
     pub bind: SocketAddr,
-    pub production: bool,
     pub postgres: PgConnectOptions,
     pub db_max_connections: u32,
     pub cache_max_capacity_bytes: u64,
@@ -100,7 +99,6 @@ impl Config {
 
         Ok(Self {
             bind: SocketAddr::from(([0, 0, 0, 0], server_port)),
-            production,
             postgres,
             db_max_connections,
             cache_max_capacity_bytes: parse(&lookup, "CACHE_MAX_CAPACITY_BYTES", 32 * 1024 * 1024)?,
@@ -211,11 +209,13 @@ mod tests {
             ("CORS_ORIGINS", "*, https://u.lou2.kr"),
         ])
         .unwrap();
-        assert!(cfg.production);
         assert!(cfg.run_migrations);
         assert_eq!(cfg.bind.port(), 3000);
         assert_eq!(cfg.cors_origins.len(), 1);
         assert_eq!(cfg.cors_origins[0], "https://u.lou2.kr");
+
+        let dev_cfg = config(&[("RUST_ENV", "development"), ("CORS_ORIGINS", "*")]).unwrap();
+        assert_eq!(dev_cfg.cors_origins, vec!["*"]);
     }
 
     #[test]
